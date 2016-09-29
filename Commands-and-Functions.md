@@ -1,5 +1,3 @@
-#Commands and functions
-
 ### Variables and Functions
 
 To access help
