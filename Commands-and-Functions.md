@@ -1,6 +1,6 @@
 ### Variables and Functions
 
-To access help 
+To access help
 >? [function]
 
 To call a function, example square root of 2
