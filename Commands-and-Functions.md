@@ -145,7 +145,7 @@ To create the train and test set
 >test = data[-spl,]
 
 ##Data Analysis
-###Summary Statistics and Scatterplots
+###Summary Statistics
 
 To use one variable
 >WHO$Under15
@@ -168,28 +168,6 @@ To see which is the country with the max value, returns the row number
 To display a variable by the row number
 >WHO$Country[86]
 
-#Scatter PLOT
-
-[Save plot to a file](http://www.stat.berkeley.edu/~s133/saving.html)
-
-scatter plot
->plot(WHO$GNI, WHO$FertilityRate)
-
-scatter plot represented with a line (for periods)
->plot(CocaCola$Date, CocaCola$StockPrice, type="l")
-
-add more data to a scatter plot with color and dashed (lines)
->lines(ProcterGamble$Date, ProcterGamble$StockPrice, col="red", lty=2)
-
-add more data to a scatter plot with color (points)
->points(ProcterGamble$Date, ProcterGamble$StockPrice, col="red")
-
-add a vertical line to the plot in certain date, lwd=2 draws a thick line
->abline(v=as.Date(c("2000-03-01")), lwd=2)
-
-add limits to the y axis with ylim, select subset of the data to plot (CocaCola$Date[301:432])
->plot(CocaCola$Date[301:432], CocaCola$StockPrice[301:432], type="l", col="red", ylim=c(0,210))
-
 ###Filter
 
 filter the data
@@ -201,23 +179,7 @@ To count rows
 Extract variables from the dataset
 >Outliers[c("Country","GNI","FertilityRate")]
 
-###Plots and Summary Tables
-
-Histograms
->hist(WHO$CellularSubscribers)
-
-define number of divisions in the histogram
->hist(mvt$Date, breaks=100)
-
----
-
-[Tutorial boxplots](https://www.r-bloggers.com/box-plot-with-r-tutorial/)
-
-Box plots ‘y ~ grp’, where ‘y’ is a numeric vector of data values to be split into groups according to the grouping variable ‘grp’ (usually a factor).
->boxplot(WHO$LifeExpectancy ~ WHO$Region)
-
-To add labels
->boxplot(WHO$LifeExpectancy ~ WHO$Region, xlab="", ylab="Life Expectancy", main="Life Epectancy of Countries by Region.")
+###Summary Tables
 
 Tables are like a summary
 >table(WHO$Region)
