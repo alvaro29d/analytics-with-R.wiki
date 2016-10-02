@@ -33,3 +33,10 @@ To evaluate results
 >summary(predictTrain)
 
 >tapply(predictTrain, qualityTrain$PoorCare, mean)
+
+###Threshold
+
+|               | Predicted = 0       | Predicted = 1        |
+| ------------- |:-------------------:| :-------------------:|
+| **Actual=0**  | True Negatives (TN) | False Positives (FP) |
+| **Actual=1**  | False Negatives (FN)| True Positives (TP)  |
