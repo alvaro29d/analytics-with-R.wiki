@@ -94,10 +94,11 @@ Threshold = 0.2 (Lower = sensitivity goes up, specificity down)
 >Specificity = 54/74 = 0.7297297
 
 
-
 ##ROC (Receiver Operator Characteristic) Curve
 
 Shows how the Sensitivity and (1 - Specificity) interact with diferent theshold value
 
 point (0,0) threshold = 1; Sensitivity = 0, Specificity = 1
-point (1,1) threshold = 0; 
+point (1,1) threshold = 0; Sensitivity = 1, Specificity = 0
+
+
