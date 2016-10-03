@@ -81,7 +81,8 @@ Overall error rate
 
 ---
 
-**Threshold = 0.7 **
+**Threshold = 0.7**
+
 (Higher = sensitivity goes down, specificity up)
 
 > table(qualityTrain$PoorCare, predictTrain > 0.7)
@@ -98,6 +99,7 @@ Overall error rate
 ---
 
 **Threshold = 0.2**
+
 (Lower = sensitivity goes up, specificity down)
 
 > table(qualityTrain$PoorCare, predictTrain > 0.2)
