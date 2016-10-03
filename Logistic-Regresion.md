@@ -74,8 +74,8 @@ Threshold = 0.7 (Higher = sensitivity goes down, specificity up)
 
 |   | FALSE| TRUE|
 |---|---|---|
-|  0   | 73   | 1
-|  1   | 17   | 8
+|  0| 73| 1
+|  1| 17| 8
 
 >Sensitivity = 8/25 =  0.32
 
@@ -103,3 +103,22 @@ Shows how the Sensitivity and (1 - Specificity) interact with diferent theshold 
 
 point (0,0) threshold = 1; Sensitivity = 0, Specificity = 1
 point (1,1) threshold = 0; Sensitivity = 1, Specificity = 0
+
+
+Install and load ROCR library
+> install.packages("ROCR")
+
+> library(ROCR)
+
+First argument: Prediction made with the model, second argument: true outcomes
+> ROCRpred = prediction(predictTrain, qualityTrain$PoorCare)
+
+Defines what we like to plot in the ROC plot (true positive rate, false positive rate)
+> ROCRperf = performance(ROCRpred, "tpr","fpr")
+
+Plot the Roc Curve
+> plot(ROCRperf
+
+add colors and threshold labels (increments of the labels, and posicion of the labels)
+> plot(ROCRperf,colorize=TRUE, print.cutoffs.at=seq(0,1,0.1), text.adj=c(-0.2,1.7))
+
