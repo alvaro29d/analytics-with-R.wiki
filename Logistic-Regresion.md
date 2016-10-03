@@ -69,6 +69,7 @@ Overall error rate
 ###Example:
 
 **Threshold = 0.5**
+Used to calculate the baseline model
 
 > table(qualityTrain$PoorCare, predictTrain > 0.5)
 
@@ -80,6 +81,12 @@ Overall error rate
 >Sensitivity = 10/25 =  0.4
 
 >Specificity = 70/74 = 0.9459459
+
+Accuracy
+>Accuracy = (70 + 10)/(70 + 4 + 15 + 10)
+
+BaseLine model Accuracy
+>BaseAccuracy = (70 + 4)/(70 + 4 + 15 + 10)
 
 ---
 
