@@ -29,11 +29,13 @@ To create the model
 Predictions, type="response" return probabilities
 >predictTrain = predict(QualityLog, type="response")
 
+predict test
+>predictTest = predict(QualityLog, type="response",newdata=test)
+
 To evaluate results
 >summary(predictTrain)
 
 >tapply(predictTrain, qualityTrain$PoorCare, mean)
-
 
 ##Threshold
 
