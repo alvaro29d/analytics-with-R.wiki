@@ -51,9 +51,22 @@ True positive rate - Measures the percentage of actual positive P(y = 1) cases c
 True negative rate - Measures the percentage of actual negative P(y = 0) cases classified correctly
 >Specificity = TN / (TN + FP)
 
-Example:
+False Negative Error Rate
+>FN/(TP + FN)
 
-Threshold = 0.5
+False Positive Error Rate
+>FP/(TN + FP)
+
+Overall accuracy
+>(TN + TP)/N
+
+Overall error rate
+>(FP + FN)/N
+
+
+###Example:
+
+**Threshold = 0.5**
 
 > table(qualityTrain$PoorCare, predictTrain > 0.5)
 
@@ -68,7 +81,8 @@ Threshold = 0.5
 
 ---
 
-Threshold = 0.7 (Higher = sensitivity goes down, specificity up)
+**Threshold = 0.7 **
+(Higher = sensitivity goes down, specificity up)
 
 > table(qualityTrain$PoorCare, predictTrain > 0.7)
 
@@ -83,7 +97,8 @@ Threshold = 0.7 (Higher = sensitivity goes down, specificity up)
 
 ---
 
-Threshold = 0.2 (Lower = sensitivity goes up, specificity down)
+**Threshold = 0.2**
+(Lower = sensitivity goes up, specificity down)
 
 > table(qualityTrain$PoorCare, predictTrain > 0.2)
 
@@ -121,4 +136,12 @@ Plot the Roc Curve
 
 add colors and threshold labels (increments of the labels, and posicion of the labels)
 > plot(ROCRperf,colorize=TRUE, print.cutoffs.at=seq(0,1,0.1), text.adj=c(-0.2,1.7))
+
+
+### Area Under the ROC Curve (AUC)
+
+Meassure of the quality of prediction
+Pure guessing AUC = 0.5
+
+best AUC = 1 (all area)
 
