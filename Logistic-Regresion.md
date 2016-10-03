@@ -57,10 +57,10 @@ Threshold = 0.5
 
 > table(qualityTrain$PoorCare, predictTrain > 0.5)
 
-|   | FALSE| TRUE|
-|--|--|--|
-|  0    |70    |4|
-|  1    |15   |10|
+|   | FALSE | TRUE |
+| - | - | - |
+|  0    | 70    | 4 |
+|  1    | 15   | 10 |
 
 >Sensitivity = 10/25 =  0.4
 
