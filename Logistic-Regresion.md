@@ -69,6 +69,7 @@ Overall error rate
 ###Example:
 
 **Threshold = 0.5**
+
 Used to calculate the baseline model
 
 > table(qualityTrain$PoorCare, predictTrain > 0.5)
