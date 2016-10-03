@@ -34,9 +34,70 @@ To evaluate results
 
 >tapply(predictTrain, qualityTrain$PoorCare, mean)
 
-###Threshold
+
+##Threshold
+
+Confusion matrix (classification matrix)
 
 |               | Predicted = 0       | Predicted = 1        |
 | ------------- |:-------------------:| :-------------------:|
 | **Actual=0**  | True Negatives (TN) | False Positives (FP) |
 | **Actual=1**  | False Negatives (FN)| True Positives (TP)  |
+
+
+True positive rate - Measures the percentage of actual positive P(y = 1) cases classified correctly.
+>Sensitivity = TP / (TP + FN)
+
+True negative rate - Measures the percentage of actual negative P(y = 0) cases classified correctly
+>Specificity = TN / (TN + FP)
+
+Example:
+
+Threshold = 0.5
+
+> table(qualityTrain$PoorCare, predictTrain > 0.5)
+
+    FALSE TRUE
+  0    70    4
+  1    15   10
+
+>Sensitivity = 10/25 =  0.4
+
+>Specificity = 70/74 = 0.9459459
+
+---
+
+Threshold = 0.7 (Higher = sensitivity goes down, specificity up)
+
+> table(qualityTrain$PoorCare, predictTrain > 0.7)
+
+    FALSE TRUE
+  0    73    1
+  1    17    8
+
+>Sensitivity = 8/25 =  0.32
+
+>Specificity = 73/74 = 0.9864865
+
+---
+
+Threshold = 0.2 (Lower = sensitivity goes up, specificity down)
+
+> table(qualityTrain$PoorCare, predictTrain > 0.2)
+
+    FALSE TRUE
+  0    54   20
+  1     9   16
+
+>Sensitivity = 16/25 =  0.64
+
+>Specificity = 54/74 = 0.7297297
+
+
+
+##ROC (Receiver Operator Characteristic) Curve
+
+Shows how the Sensitivity and (1 - Specificity) interact with diferent theshold value
+
+point (0,0) threshold = 1; Sensitivity = 0, Specificity = 1
+point (1,1) threshold = 0; 
