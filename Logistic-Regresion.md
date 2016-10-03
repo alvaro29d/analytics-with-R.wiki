@@ -58,7 +58,7 @@ Threshold = 0.5
 > table(qualityTrain$PoorCare, predictTrain > 0.5)
 
 |   | FALSE | TRUE |
-| -- |:-------------:| -----:|
+|---|---|---|
 |  0    | 70    | 4 |
 |  1    | 15   | 10 |
 
@@ -73,7 +73,7 @@ Threshold = 0.7 (Higher = sensitivity goes down, specificity up)
 > table(qualityTrain$PoorCare, predictTrain > 0.7)
 
 |   | FALSE| TRUE|
-|-|-|-|
+|---|---|---|
 |  0   | 73   | 1
 |  1   | 17   | 8
 
@@ -103,4 +103,3 @@ Shows how the Sensitivity and (1 - Specificity) interact with diferent theshold 
 
 point (0,0) threshold = 1; Sensitivity = 0, Specificity = 1
 point (1,1) threshold = 0; Sensitivity = 1, Specificity = 0
-
