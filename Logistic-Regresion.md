@@ -142,8 +142,11 @@ add colors and threshold labels (increments of the labels, and posicion of the l
 
 ### Area Under the ROC Curve (AUC)
 
-Meassure of the quality of prediction
-Pure guessing AUC = 0.5
+Meassure of the quality of prediction - The AUC of a model has the following nice interpretation: given a random patient from the dataset who actually received poor care, and a random patient from the dataset who actually received good care, the AUC is the perecentage of time that our model will classify which is which correctly.
 
-best AUC = 1 (all area)
+>Pure guessing AUC = 0.5
 
+>best AUC (all area) = 1 
+
+Compute UAC
+>auc = as.numeric(performance(ROCRpredTest, "auc")@y.values)
