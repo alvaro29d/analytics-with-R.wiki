@@ -32,7 +32,7 @@ To create a linar model using all the variables but the dependent variable
 Ro create a model with all variables but some numeric variables
 SongsLog2 = glm(Top10 ~ . - loudness, data=SongsTrain, family=binomial)
 
-To create a model with all variables but some factor variables
+To create a model with all variables but some factor variables, the negative operand doesn't work because we might get different values in the test set that the training set has never seen.
 >nonvars = c("year", "songtitle", "artistname", "songID", "artistID")
 
 >SongsTrain = SongsTrain[ , !(names(SongsTrain) %in% nonvars) ]
