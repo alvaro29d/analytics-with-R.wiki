@@ -28,6 +28,12 @@ multiple independent variables
 To create a linar model using all the variables but the dependent variable
 >lm(dependentVariable ~ ., data=dataset)
 
+To create a linear model with all variables but some variables
+>nonvars = c("year", "songtitle", "artistname", "songID", "artistID")
+
+>SongsTrain = SongsTrain[ , !(names(SongsTrain) %in% nonvars) ]
+
+
 Step command, automatic selects independent variables from a model
 >modelStep = step(model1)
 
