@@ -24,3 +24,17 @@ copy imputed values to original dataset
 > polling$Rasmussen = imputed$Rasmussen
 
 > polling$SurveyUSA = imputed$SurveyUSA
+
+
+###Other Example
+
+'not.fully.paid' as dependent variable
+>library(mice)
+
+>set.seed(144)
+
+>vars.for.imputation = setdiff(names(loans), "not.fully.paid")
+
+>imputed = complete(mice(loans[vars.for.imputation]))
+
+>loans[vars.for.imputation] = imputed
