@@ -52,3 +52,42 @@ If you get the warning message, for a classification problem you should convert 
 Convert class variable to factor with the command:
 >Train$Reverse = as.factor(Train$Reverse)
 
+
+#CrossValidation
+
+We use Cross-validation to select a smart Complexity Value (instead of min-bucket or nodesize) 
+
+Install and load the packages:
+>install.packages("caret")
+
+>install.packages("e1071")
+
+>library(caret)
+
+>library(e1071)
+
+To perform cross validation we con compute the Complexity Parameter(cp) similar to R^2 or AIC
+Small cp leads to overfiting
+Big cp leads to a to simple model 
+
+## Steps
+
+1. Define number of folds, method = cv(CrossValidation), number = numberOfFolds
+>numFolds = trainControl(method="cv", number=10)
+
+2. Pick the posible values for the Complexity Parameter cp
+>cpGrid = expand.grid(.cp=seq(0.01,0.5,0.01))
+
+3. Perform CrossValidation, method (rpart if we want to crossvalidate a cart model)
+>train(Reverse ~ Circuit+ Issue+Petitioner + Respondent+ LowerCourt + Unconst, data=Train, method="rpart", trControl=numFolds,tuneGrid=cpGrid)
+
+Returns the final value used for the model cp=0.18, this is the cp value we will use in the CART model
+
+4. Create CART model
+>StevensTreeCV = rpart(Reverse ~ Circuit + Issue + Petitioner + Respondent + LowerCourt + Inconst, data=Train, method="class", cp=0.18)
+
+5. Make Predictions
+>PredictCV = predict(StevensTreeCV, newdata=Test, type="class")
+
+6. compute Accuracy
+>table(Test$Reverse, PredictCV)
