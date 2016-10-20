@@ -2,9 +2,16 @@
 
 >y1 = B0 + B1x1 + E1
 
-$$
-\Gamma(z) = \int_0^\infty t^{z-1}e^{-t}dt\,.
-$$
+```flow
+st=>start: Start
+e=>end
+op=>operation: My Operation
+cond=>condition: Yes or No?
+
+st->op->cond
+cond(yes)->e
+cond(no)->op
+```
 
 >SSE = Sum Square Error
 
