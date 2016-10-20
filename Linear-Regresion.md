@@ -2,17 +2,6 @@
 
 >y1 = B0 + B1x1 + E1
 
-```flow
-st=>start: Start
-e=>end
-op=>operation: My Operation
-cond=>condition: Yes or No?
-
-st->op->cond
-cond(yes)->e
-cond(no)->op
-```
-
 >SSE = Sum Square Error
 
 >RMSE = Root-Mean-Square Error = sqrt(SSE/numberObservations) ó sqrt(mean((predicted-testValue)^2))
