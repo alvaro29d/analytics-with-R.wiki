@@ -1,6 +1,6 @@
 ###linear model
 
->y1 = B0 + B1x1 + E1
+>$$y1 = B0 + B1x1 + E1$$
 
 >SSE = Sum Square Error
 
