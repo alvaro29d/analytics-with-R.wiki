@@ -5,7 +5,7 @@ Key idea use asymetric penalties
 Create the base line classification matrix to compute the accuracy 
 >table(ClaimsTest$bucket2009,ClaimsTest$bucket2008)
 
-       |  1 |     2 |     3 |     4 |     5
+ N      |  1 |     2 |     3 |     4 |     5
  ---|---|---|---|---
   1| 110138|   7787|   3427|   1452|    174
   2|  16000|  10721|   4629|   2931|    559
@@ -18,7 +18,7 @@ Create a penalty matrix
 > PenaltyMatrix = matrix(c(0,1,2,3,4,2,0,1,2,3,4,2,0,1,2,6,4,2,0,1,8,6,4,2,0),yrow=TRUE, nrow=5)
 
 Predicted
-     |[,1]| [,2]| [,3]| [,4]| [,5]
+N     |[,1]| [,2]| [,3]| [,4]| [,5]
 ---|---|---|---|---
 [1,]|    0|    1|    2|    3|    4
 [2,]|    2|    0|    1|    2|    3
@@ -30,7 +30,7 @@ Predicted
 Apply the Penalty Matrix to the classification matrix to compute the error
 >as.matrix(table(ClaimsTest$bucket2009,ClaimsTest$bucket2008)) * PenaltyMatrix)
 
-   |     1|     2|     3|     4|     5
+N   |     1|     2|     3|     4|     5
 ---|---|---|---|---
   1|     0|  7787|  6854|  4356|   696
   2| 32000|     0|  4629|  5862|  1677
