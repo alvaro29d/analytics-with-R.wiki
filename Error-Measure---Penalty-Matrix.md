@@ -40,6 +40,20 @@ N   |     1|     2|     3|     4|     5
 Compute the accuraxy -> Sum the errors divided by number of observacions
 >sum(as.matrix(table(ClaimsTest$bucket2009,ClaimsTest$bucket2008)) * PenaltyMatrix) / nrow(ClaimsTest)
 
+###Build CART model w/PenaltyMatrix
 
+To create a CART model using the PenaltyMatrix
+>ClaimsTree = rpart(bucket2009 ~ age + arthritis + alzheimers + cancer+ copd+ depression+ diabetes+ heart.failure + ihd+ kidney+ osteoporosis+ stroke+bucket2008 + reimbursement2008, data=ClaimsTrain, method="class", cp=0.00005, parms=list(loss=PenaltyMatrix))
 
- 
+Plot the tree
+> prp(ClaimsTree)
+
+Predict
+> PredictTest = predict(ClaimsTree, newdata = ClaimsTest, type="class")
+
+Create the table to compute the accuracy
+> table(ClaimsTest$bucket2009, PredictTest)
+
+Compute the Penalty error
+> sum(as.matrix(table(ClaimsTest$bucket2009,PredictTest))* PenaltyMatrix)/nrow(ClaimsTest)
+
