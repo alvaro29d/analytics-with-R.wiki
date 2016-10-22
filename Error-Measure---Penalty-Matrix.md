@@ -27,7 +27,7 @@ N|     [,1]| [,2]| [,3]| [,4]| [,5]
 
 
 Apply the Penalty Matrix to the classification matrix to compute the error
->as.matrix(table(ClaimsTest$bucket2009,ClaimsTest$bucket2008)) * PenaltyMatrix)
+>as.matrix(table(ClaimsTest$bucket2009,ClaimsTest$bucket2008)) * PenaltyMatrix
 
 N   |     1|     2|     3|     4|     5
 ---|---|---|---|---|---
