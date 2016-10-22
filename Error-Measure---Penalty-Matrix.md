@@ -18,16 +18,28 @@ Create a penalty matrix
 > PenaltyMatrix = matrix(c(0,1,2,3,4,2,0,1,2,3,4,2,0,1,2,6,4,2,0,1,8,6,4,2,0),yrow=TRUE, nrow=5)
 
 Predicted
-     [,1] [,2] [,3] [,4] [,5]
-[1,]    0    1    2    3    4
-[2,]    2    0    1    2    3
-[3,]    4    2    0    1    2
-[4,]    6    4    2    0    1
-[5,]    8    6    4    2    0
+     [,1]| [,2]| [,3]| [,4]| [,5]
+---|---|---|---|---
+[1,]|    0|    1|    2|    3|    4
+[2,]|    2|    0|    1|    2|    3
+[3,]|    4|    2|    0|    1|    2
+[4,]|    6|    4|    2|    0|    1
+[5,]|    8|    6|    4|    2|    0
 
 
 Apply the Penalty Matrix to the classification matrix to compute the error
 >as.matrix(table(ClaimsTest$bucket2009,ClaimsTest$bucket2008)) * PenaltyMatrix)
 
-Sum the errors
+        1|     2|     3|     4|     5
+---|---|---|---|---
+  1|     0|  7787|  6854|  4356|   696
+  2| 32000|     0|  4629|  5862|  1677
+  3| 28024|  9258|     0|  1621|   720
+  4| 16128|  7772|  2830|     0|   352
+  5|  2344|  1146|   640|   618|     0
+
+Compute the accuraxy -> Sum the errors divided by number of observacions
 >sum(as.matrix(table(ClaimsTest$bucket2009,ClaimsTest$bucket2008)) * PenaltyMatrix) / nrow(ClaimsTest)
+
+
+
