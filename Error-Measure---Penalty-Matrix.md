@@ -18,7 +18,7 @@ Create a penalty matrix
 > PenaltyMatrix = matrix(c(0,1,2,3,4,2,0,1,2,3,4,2,0,1,2,6,4,2,0,1,8,6,4,2,0),yrow=TRUE, nrow=5)
 
 Predicted
-N     |[,1]| [,2]| [,3]| [,4]| [,5]
+N  | [,1]| [,2]| [,3]| [,4]| [,5]
 ---|---|---|---|---|---
 [1,]|    0|    1|    2|    3|    4
 [2,]|    2|    0|    1|    2|    3
@@ -43,3 +43,4 @@ Compute the accuraxy -> Sum the errors divided by number of observacions
 
 
 
+ 
