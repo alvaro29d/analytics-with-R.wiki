@@ -31,7 +31,6 @@ add limits to the y axis with ylim, select subset of the data to plot (CocaCola$
 plot training datapoints of a linear model (latlonlm$fitted.values)
 >points(boston$LON[latlonlm$fitted.values>=21.2], boston$LAT[latlonlm$fitted.values>=21.2], col="blue", pch="$")
 
-
 ###PLOT TREE MODEL
 
 train the tree model
@@ -47,7 +46,7 @@ compute predicted values
 >fittedvalues = predict(latlonrpart)
 
 plot original values
->points(boston$LON,boston$LAT)
+>plot(boston$LON,boston$LAT)
 
 plot predicted values
 >points(boston$LON[fittedvalues >= 21.2], boston$LAT[fittedvalues>=21.2], col="blue", pch="$")
