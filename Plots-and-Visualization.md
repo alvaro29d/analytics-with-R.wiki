@@ -26,6 +26,8 @@ add a vertical line to the plot in certain date, lwd=2 draws a thick line
 add limits to the y axis with ylim, select subset of the data to plot (CocaCola$Date[301:432])
 >plot(CocaCola$Date[301:432], CocaCola$StockPrice[301:432], type="l", col="red", ylim=c(0,210))
 
+plot training datapoints of a linear model (latlonlm$fitted.values)
+>points(boston$LON[latlonlm$fitted.values>=21.2], boston$LAT[latlonlm$fitted.values>=21.2], col="blue", pch="$")
 
 ##Histograms
 
