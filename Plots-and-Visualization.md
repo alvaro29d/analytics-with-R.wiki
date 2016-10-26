@@ -46,9 +46,16 @@ plot legend of the tree
 compute predicted values
 >fittedvalues = predict(latlonrpart)
 
-plot predicted values
->
+plot original values
+>points(boston$LON,boston$LAT)
 
+plot predicted values
+>points(boston$LON[fittedvalues >= 21.2], boston$LAT[fittedvalues>=21.2], col="blue", pch="$")
+
+plot lines to represent the model nodes (horizontal and negative lines)
+>abline(v=-71.07)
+
+>abline(h=42.28)
 
 ##Histograms
 
