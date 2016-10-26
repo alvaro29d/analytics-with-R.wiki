@@ -14,6 +14,12 @@ add more data to a scatter plot with color and dashed (lines)
 add more data to a scatter plot with color (points)
 >points(ProcterGamble$Date, ProcterGamble$StockPrice, col="red")
 
+add points of a subset of the data
+>points(boston$LON[boston$CHAS == 1], boston$LAT[boston$CHAS == 1], col="blue")
+
+plot the point as a character using pch
+>points(boston$LON[boston$CHAS == 1], boston$LAT[boston$CHAS == 1], col="blue", pch=19)
+
 add a vertical line to the plot in certain date, lwd=2 draws a thick line
 >abline(v=as.Date(c("2000-03-01")), lwd=2)
 
