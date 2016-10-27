@@ -91,3 +91,16 @@ Returns the final value used for the model cp=0.18, this is the cp value we will
 
 6. compute Accuracy
 >table(Test$Reverse, PredictCV)
+
+3b. Alternatively you can use the best tree of the train method:
+>tr = train(Reverse ~ Circuit+ Issue+Petitioner + Respondent+ LowerCourt + Unconst, data=Train, method="rpart", trControl=numFolds,tuneGrid=cpGrid)
+
+4b. "Create" CART model
+>best.tree = tr$finalModel
+
+5b. Make predictions
+>best.tree.pred = predict(best.tree, newdata=test)
+
+6b. Compute SSE
+>sum((best.tree.pred - test$MEDV)^2)
+
