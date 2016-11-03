@@ -103,6 +103,9 @@ or
 >TopLocations = c("Loc1", "Loc2", "Loc3")
 >Top5 = subset(mvt, Location %in% TopLocations)
 
+create variable as factor, from data
+>letters$isB = as.factor(letters$letter == "B")
+
 refresh factor variable (meta-data)
 >Top5$Location = factor(Top5$Location)
 
