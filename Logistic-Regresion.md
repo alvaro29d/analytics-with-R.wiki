@@ -160,3 +160,17 @@ Meassure of the quality of prediction - The AUC of a model has the following nic
 
 Compute UAC
 >auc = as.numeric(performance(ROCRpredTest, "auc")@y.values)
+
+
+#Joint Possibilities
+
+create a dataframe with the possibilities
+>Possibilities = data.frame(sex=c(0,0,1,1),control=c(0,1,0,1))
+
+Use the ':' operand to create the joined variable
+>LogModel2 = glm(voting ~ sex + control + sex:control, data=gerber, family="binomial")
+
+Use the model with the 'possibilities'
+>predict(LogModel2, newdata=Possibilities, type="response")
+
+
