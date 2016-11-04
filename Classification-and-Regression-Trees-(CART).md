@@ -19,6 +19,9 @@ Plot the tree
 Predict for a classification tree
 >PredictCART = predict(StevensTree, newdata= Test, type="class")
 
+Predict probabilities, remove type="class"
+>PredictCART = predict(StevensTree, newdata= Test)
+
 Confusion Matrix
 >table(test$Reverse, PredictCART)
 
