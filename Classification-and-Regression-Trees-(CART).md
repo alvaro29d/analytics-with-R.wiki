@@ -49,7 +49,7 @@ If you get the warning message, for a classification problem you should convert 
 >In randomForest.default(m, y, ...) :
 >  The response has five or fewer unique values.  Are you sure you want to do regression?
 
-Convert class variable to factor with the command:
+Convert class variable to factor with the command: this is required for a multiclass classification problem
 >Train$Reverse = as.factor(Train$Reverse)
 
 
