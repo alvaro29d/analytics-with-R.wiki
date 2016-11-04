@@ -9,6 +9,7 @@ Instalar librerías
 
 >library(rpart.plot)
 
+###Classification tree
 Method class, creates a clasification tree instead of a regresion tree, minbucket is used to prevent overfiting
 >StevensTree= rpart(Reverse ~ ., data=train, method="class", minbucket=25)
 
