@@ -59,13 +59,15 @@ Convert class variable to factor with the command: this is required for a multic
 ###Random forest models are harder to interpret than classification trees, in order to underestand the impact of the variables we can:
 
 - Count the number of splits made with the variables and plot the results
+
 >vu = varUsed(MODEL, count=TRUE)
 
 >vusorted = sort(vu, decreasing = FALSE, index.return = TRUE)
 
 >dotchart(vusorted$x, names(MODEL$forest$xlevels[vusorted$ix]))
 
-- Messasure the impcat of impurity of the variables
+- Meassure the average reduction of impurity of the variables
+
 >varImpPlot(MODEL)
 
 #CrossValidation
